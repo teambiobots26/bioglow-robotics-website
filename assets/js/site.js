@@ -11,7 +11,7 @@ const DRIVE = {
 };
 
 const TEAM_MEMBERS = [
-  { name: "Naresh", role: "Team Captain", award: "BIOGLOW Award Winner", photo: "MEMBER_1_PHOTO_ID" },
+  { name: "Naresh", role: "Team Captain", award: "BIOGLOW Award Winner", photo: "https://drive.google.com/uc?export=view&id=1A1_eu3qyazmnv6bBAQh_wMlkFZM_Xg2z" },
   { name: "Member Name 2", role: "Lead Programmer", award: "Programming & Testing", photo: "MEMBER_2_PHOTO_ID" },
   { name: "Member Name 3", role: "Robot Designer", award: "Robot Design", photo: "MEMBER_3_PHOTO_ID" },
   { name: "Member Name 4", role: "Innovation Researcher", award: "Innovation Project", photo: "MEMBER_4_PHOTO_ID" },
