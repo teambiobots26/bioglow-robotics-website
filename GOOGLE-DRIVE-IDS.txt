@@ -1,0 +1,19 @@
+GOOGLE DRIVE ID QUICK GUIDE
+
+Example share URL:
+https://drive.google.com/file/d/1AbCdefGHIjkLMNopQRstuVWxyz12345/view?usp=sharing
+
+File ID:
+1AbCdefGHIjkLMNopQRstuVWxyz12345
+
+Replace the sample *_ID values in assets/js/site.js with your real IDs.
+For public website media, share each file as: Anyone with the link — Viewer.
+
+Photo preview URL pattern:
+https://drive.google.com/thumbnail?id=FILE_ID&sz=w1200
+
+Video embed URL pattern:
+https://drive.google.com/file/d/FILE_ID/preview
+
+Fallback open URL:
+https://drive.google.com/file/d/FILE_ID/view

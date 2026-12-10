@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#031b43">
+  <meta name="description" content="Explore BIOGLOW robot photos, attachments, design iterations, and programming approach.">
+  <title>Robot Design | BIOGLOW — THE BIO BOTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="BIOGLOW home">
+      <span class="brand-leaf" aria-hidden="true">❧</span>
+      <span class="brand-word"><strong>BIO<span>GLOW</span></strong><small>THE BIO BOTS</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a class="nav-link " href="index.html">Home</a>
+<a class="nav-link " href="team.html">Team</a>
+<a class="nav-link active" href="robot-design.html">Robot Design</a>
+<a class="nav-link " href="innovation.html">Innovation Project</a>
+<a class="nav-link " href="core-values.html">Core Values</a>
+<a class="nav-link " href="gallery.html">Gallery</a></nav>
+  </header>
+  <main id="main">
+    
+<section class="page-hero"><p class="eyebrow">ENGINEERING · TESTING · IMPROVEMENT</p><h1>Robot <em>Design</em></h1><p>From the first sketch to the competition-ready robot, every iteration helps us learn.</p></section>
+<section class="section"><div class="robot-feature"><img class="drive-image" data-drive-id="ROBOT_MAIN_PHOTO_ID" data-alt="BIOGLOW robot" alt="BIOGLOW robot"><div><p class="eyebrow">OUR ROBOT</p><h2>Built to explore possibilities</h2><p>Describe your robot's structure, drive base, sensors, motors, and key design decisions here.</p><ul class="check-list"><li>Strong and stable chassis</li><li>Accurate and consistent movement</li><li>Reliable attachment connections</li><li>Designed for repeatable mission runs</li></ul></div></div></section>
+<section class="section pale-section"><div class="section-heading"><div><p class="eyebrow">MODULAR ENGINEERING</p><h2>Attachments</h2></div><p>Show each attachment separately and explain the mission it supports.</p></div><div class="media-grid">
+  <article class="media-card"><img class="drive-image" data-drive-id="ATTACHMENT_1_PHOTO_ID" data-alt="Robot attachment 1" alt="Robot attachment 1"><div><h3>Attachment 1</h3><p>Explain its purpose, mechanism, and how it connects securely to the robot.</p></div></article>
+  <article class="media-card"><img class="drive-image" data-drive-id="ATTACHMENT_2_PHOTO_ID" data-alt="Robot attachment 2" alt="Robot attachment 2"><div><h3>Attachment 2</h3><p>Describe the mission task and how the design improves reliability.</p></div></article>
+  <article class="media-card"><img class="drive-image" data-drive-id="ATTACHMENT_3_PHOTO_ID" data-alt="Robot attachment 3" alt="Robot attachment 3"><div><h3>Attachment 3</h3><p>Share the build choices, testing notes, and improvements.</p></div></article>
+</div></section>
+<section class="section"><div class="section-heading"><div><p class="eyebrow">DESIGN PROCESS</p><h2>Design iterations</h2></div><p>Show how feedback and testing helped the robot evolve.</p></div><div class="iteration-grid">
+  <article><img class="drive-image" data-drive-id="DESIGN_ITERATION_1_ID" data-alt="Early robot design" alt="Early robot design"><b>01 · First build</b><p>Initial structure and ideas.</p></article>
+  <article><img class="drive-image" data-drive-id="DESIGN_ITERATION_2_ID" data-alt="Improved robot design" alt="Improved robot design"><b>02 · Improvements</b><p>Changes based on testing.</p></article>
+  <article><img class="drive-image" data-drive-id="DESIGN_ITERATION_3_ID" data-alt="Final robot design" alt="Final robot design"><b>03 · Final design</b><p>Refined for consistency.</p></article>
+</div></section>
+<section class="section code-section"><div><p class="eyebrow">PROGRAMMING APPROACH</p><h2>Think. Code. Test. Repeat.</h2><p>Explain how your team uses SPIKE Prime, sensors, motor control, variables, and testing to make robot runs repeatable.</p></div><pre><code># Example SPIKE Prime Python structure
+# Replace with your team's own program
+
+from hub import port
+import motor_pair
+
+motor_pair.pair(motor_pair.PAIR_1, port.C, port.D)
+
+# Add your team's movement logic here
+# Test, measure, and improve each run.</code></pre></section>
+<section class="section"><div class="section-heading"><div><p class="eyebrow">LEARN FROM OUR CODE</p><h2>Code examples</h2></div></div><div class="code-examples"><article><h3>Drive straight</h3><p>Describe how you use motor movement and gyro feedback.</p><a class="text-link" href="gallery.html#videos">See programming videos →</a></article><article><h3>Attachment control</h3><p>Explain motor control and attachment positioning.</p><a class="text-link" href="gallery.html#videos">Watch demonstrations →</a></article></div></section>
+
+  </main>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-leaf" aria-hidden="true">❧</span>
+      <span class="brand-word"><strong>BIO<span>GLOW</span></strong><small>THE BIO BOTS</small></span>
+    </a>
+    <p>FIRST LEGO LEAGUE <b>•</b> STEM <b>•</b> TEAMWORK <b>•</b> INNOVATION</p>
+    <div class="footer-links"><a href="gallery.html">Gallery</a><a href="team.html">Meet the team</a></div>
+  </footer>
+  <dialog class="lightbox" id="lightbox" aria-label="Media preview">
+    <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
+    <div id="lightbox-content"></div><p id="lightbox-caption"></p>
+  </dialog>
+</body>
+</html>
