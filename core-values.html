@@ -1,45 +1,398 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#031b43">
-  <meta name="description" content="Discover how BIOGLOW practices FIRST LEGO League Core Values.">
+  <meta name="description"
+    content="Discover how THE BIO BOTS bring the FIRST LEGO League Core Values to life through research, robotics, teamwork and community impact.">
   <title>Core Values | BIOGLOW — THE BIO BOTS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/site.js" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="The Bio Bots home">
-      <span class="brand-mark"><img src="https://drive.google.com/thumbnail?id=1Zhk2kLgkkLATFaZdeP-vj8dkIo2eI5cd&sz=w512" alt="BIOGLOW logo" loading="eager" referrerpolicy="no-referrer"></span>
-      <span class="brand-word"><strong>#30050 <span>THE BIO BOTS</span></strong><small>BIOGLOW · FIRST LEGO LEAGUE</small></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
-    <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a class="nav-link " href="index.html">Home</a>
-<a class="nav-link " href="team.html">Team</a>
-<a class="nav-link " href="robot-design.html">Robot Design</a>
-<a class="nav-link " href="innovation.html">Innovation Project</a>
-<a class="nav-link active" href="core-values.html">Core Values</a>
-<a class="nav-link " href="gallery.html">Gallery</a></nav>
-  </header>
-  <main id="main">
-    
-<section class="page-hero"><p class="eyebrow">HOW WE WORK TOGETHER</p><h1>Our Core <em>Values</em></h1><p>Core Values guide how we learn, collaborate, compete, and support one another.</p></section>
-<section class="section values-grid">
-  <article class="value-card"><span class="value-symbol">⌕</span><h2>Discovery</h2><p>We explore new skills and ideas, and learn from every experience.</p><img class="drive-image" data-drive-id="CORE_DISCOVERY_PHOTO_ID" data-alt="Team practicing discovery" alt="Team practicing discovery"></article>
-  <article class="value-card"><span class="value-symbol">✦</span><h2>Innovation</h2><p>We use creativity and persistence to solve problems in new ways.</p><img class="drive-image" data-drive-id="CORE_INNOVATION_PHOTO_ID" data-alt="Team sharing innovative ideas" alt="Team sharing innovative ideas"></article>
-  <article class="value-card"><span class="value-symbol">♧</span><h2>Impact</h2><p>We apply what we learn to improve our team, community, and world.</p><img class="drive-image" data-drive-id="CORE_IMPACT_PHOTO_ID" data-alt="Team making an impact" alt="Team making an impact"></article>
-  <article class="value-card"><span class="value-symbol">◎</span><h2>Inclusion</h2><p>We respect each other and make sure every voice can contribute.</p><img class="drive-image" data-drive-id="CORE_INCLUSION_PHOTO_ID" data-alt="Inclusive team activity" alt="Inclusive team activity"></article>
-  <article class="value-card"><span class="value-symbol">♡</span><h2>Teamwork</h2><p>We are stronger when we work together and share responsibility.</p><img class="drive-image" data-drive-id="CORE_TEAMWORK_PHOTO_ID" data-alt="Teamwork activity" alt="Teamwork activity"></article>
-  <article class="value-card"><span class="value-symbol">☺</span><h2>Fun</h2><p>We enjoy the journey, celebrate progress, and make memories together.</p><img class="drive-image" data-drive-id="CORE_FUN_PHOTO_ID" data-alt="Team having fun" alt="Team having fun"></article>
-</section>
-<section class="quote-band"><p>We learn together, support one another, and celebrate every step forward.</p><span>— THE BIO BOTS</span></section>
+  <style>
+    .values-intro {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 42px 22px 12px;
+      text-align: center
+    }
 
+    .values-intro h2 {
+      margin: 0 0 12px;
+      font: 700 clamp(25px, 3vw, 38px) "Space Grotesk", sans-serif;
+      color: #062b5b
+    }
+
+    .values-intro p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: #53657c;
+      line-height: 1.75
+    }
+
+    .values-grid {
+      padding-top: 28px;
+      padding-bottom: 64px;
+      align-items: stretch
+    }
+
+    .value-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 24px;
+      transition: transform .2s ease, box-shadow .2s ease
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 34px #082a5418
+    }
+
+    .value-card .value-symbol {
+      flex: 0 0 48px
+    }
+
+    .value-card .value-tagline {
+      min-height: 0;
+      margin: 0 0 12px;
+      color: #0876c9;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .02em
+    }
+
+    .value-card p {
+      min-height: 0;
+      margin: 0 0 12px;
+      line-height: 1.65
+    }
+
+    .value-card ul {
+      margin: 0 0 18px;
+      padding-left: 19px;
+      color: #42546a;
+      font-size: 14px;
+      line-height: 1.7
+    }
+
+    .value-card li {
+      padding-left: 2px;
+      margin: 0 0 5px
+    }
+
+    .value-card img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      margin-top: auto;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #eaf3fb
+    }
+
+    .value-card .image-note {
+      margin: 8px 0 0;
+      color: #7a899b;
+      font-size: 11px;
+      line-height: 1.4
+    }
+
+    .values-impact {
+      margin: 0 clamp(16px, 5vw, 72px) 64px;
+      padding: clamp(24px, 4vw, 42px);
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(115deg, #031b43, #07549a);
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden
+    }
+
+    .values-impact .eyebrow {
+      color: #9af42e
+    }
+
+    .values-impact h2 {
+      margin: 0 0 12px;
+      font: 700 clamp(25px, 3vw, 38px) "Space Grotesk", sans-serif
+    }
+
+    .values-impact p {
+      color: #e0edfb;
+      line-height: 1.7;
+      margin: 0 0 12px
+    }
+
+    .impact-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none
+    }
+
+    .impact-list li {
+      padding: 12px 14px;
+      border: 1px solid #ffffff2b;
+      border-radius: 12px;
+      background: #ffffff0b;
+      color: #f5faff;
+      font-size: 13px;
+      line-height: 1.45
+    }
+
+    .impact-visual {
+      min-height: 230px;
+      border: 1px solid #9af42e66;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #082e5c
+    }
+
+    .impact-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      object-fit: cover;
+      display: block
+    }
+
+    .inclusion-note {
+      padding: 15px 16px;
+      border-left: 3px solid #8edb38;
+      border-radius: 0 10px 10px 0;
+      background: #f3f9ed;
+      color: #496044;
+      font-size: 13px;
+      line-height: 1.55
+    }
+
+    @media(max-width:820px) {
+      .values-impact {
+        grid-template-columns: 1fr
+      }
+
+      .impact-visual {
+        min-height: 190px
+      }
+
+      .impact-visual img {
+        min-height: 190px
+      }
+    }
+
+    @media(max-width:600px) {
+      .values-grid {
+        grid-template-columns: 1fr
+      }
+
+      .value-card img {
+        height: 200px
+      }
+
+      .impact-list {
+        grid-template-columns: 1fr
+      }
+
+      .values-impact {
+        margin-left: 14px;
+        margin-right: 14px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="BIOGLOW home">
+      <span class="brand-leaf" aria-hidden="true">❧</span>
+      <span class="brand-word"><strong>BIO<span>GLOW</span></strong><small>THE BIO BOTS</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+      aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="team.html">Team</a>
+      <a class="nav-link" href="robot-design.html">Robot Design</a>
+      <a class="nav-link" href="innovation.html">Innovation Project</a>
+      <a class="nav-link active" href="core-values.html" aria-current="page">Core Values</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <p class="eyebrow">FIRST LEGO LEAGUE · THE BIO BOTS</p>
+      <h1>Our Core <em>Values</em></h1>
+      <p>We Imagine. We Innovate. We Glow. Our Core Values shape how we explore, build, learn from challenges, support
+        our community and enjoy the journey together.</p>
+    </section>
+
+    <section class="values-intro" aria-labelledby="values-intro-title">
+      <h2 id="values-intro-title">More Than Robots. This Is How We Grow.</h2>
+      <p>From researching invasive mussels in the Great Lakes to building robots, listening to experts and serving our
+        community, we try to put our values into action every step of the way.</p>
+    </section>
+
+    <section class="section values-grid" aria-label="The six Core Values">
+      <article class="value-card">
+        <span class="value-symbol" aria-hidden="true">⌕</span>
+        <h2>Discovery</h2>
+        <p class="value-tagline">Curiosity Leads to Discovery!</p>
+        <p>We explore new ideas, ask questions and learn from every experience.</p>
+        <ul>
+          <li>Researched the challenges invasive mussels create for Great Lakes ecosystems.</li>
+          <li>Explored robotics, engineering, AI-assisted mapping and sample collection.</li>
+          <li>Learned from experts, received feedback and improved our ideas.</li>
+          <li>Discovered that mistakes are opportunities to rethink and improve.</li>
+        </ul>
+        <img class="drive-image" data-drive-id="1aAtp19nBhhJv-H_IZSBCcaNAX9nFzExf"
+          data-alt="BIOGLOW team researching and learning together" alt="BIOGLOW team researching and learning together"
+          loading="lazy">
+      </article>
+
+      <article class="value-card">
+        <span class="value-symbol" aria-hidden="true">✦</span>
+        <h2>Innovation</h2>
+        <p class="value-tagline">Dream It. Build It. Improve It!</p>
+        <p>We turn creative ideas into designs, models and solutions.</p>
+        <ul>
+          <li>Designed an amphibious rover concept for shorelines, shallow water and hard-to-reach places.</li>
+          <li>Turned ideas into a LEGO model and worked to make it better.</li>
+          <li>Planned missions and developed robot attachments.</li>
+          <li>Practiced to make our robot more accurate and consistent.</li>
+        </ul>
+        <img class="drive-image" data-drive-id="1Syhche08zoMn6gldckSMQS23Q3uZXPI5"
+          data-alt="BIOGLOW team building and testing its robot" alt="BIOGLOW team building and testing its robot"
+          loading="lazy">
+      </article>
+
+      <article class="value-card">
+        <span class="value-symbol" aria-hidden="true">♧</span>
+        <h2>Impact</h2>
+        <p class="value-tagline">Beyond the Robot. Beyond the Competition.</p>
+        <p>We use what we learn to help our community and care for our environment.</p>
+        <ul>
+          <li>Created awareness about protecting freshwater ecosystems.</li>
+          <li>Joined a Rouge River cleanup through the C.A.R.E.S. fundraiser program.</li>
+          <li>Helped collect rubber ducks after the Duck Drop so they would not enter the stream.</li>
+          <li>Shared Bio Bot Alpha at the FLL Explore Festival on December 6, 2026.</li>
+        </ul>
+        <img class="drive-image" data-drive-id="1m1z-UsBRkAyHORz0zUCXUaWjubIxSPLY"
+          data-alt="BIOGLOW community outreach or river cleanup activity"
+          alt="BIOGLOW community outreach or river cleanup activity" loading="lazy">
+      </article>
+
+      <article class="value-card">
+        <span class="value-symbol" aria-hidden="true">◎</span>
+        <h2>Inclusion</h2>
+        <p class="value-tagline">Every Voice. Every Idea. Every Teammate.</p>
+
+        <p>
+          We aim to create a team environment where everyone feels
+          welcome, respected and able to contribute.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Equal Opportunity:</strong>
+            Everyone gets a chance to participate and contribute.
+          </li>
+
+          <li>
+            <strong>Respect All Ideas:</strong>
+            Listen to every teammate's suggestions and opinions.
+          </li>
+
+          <li>
+            <strong>Celebrate Differences:</strong>
+            Value each person's unique skills, talents and perspectives.
+          </li>
+
+          <li>
+            <strong>Help Each Other:</strong>
+            Share knowledge, teach skills and support teammates.
+          </li>
+
+          <li>
+            <strong>Grow Together:</strong>
+            Make sure everyone feels welcome, valued and confident.
+          </li>
+        </ul>
+        <img class="drive-image" data-drive-id="11FD5q_dE2rf80_OawBb6hSHb8a5ErSrY"
+          data-alt="BIOGLOW teammates participating together" alt="BIOGLOW teammates participating together"
+          loading="lazy">
+      </article>
+
+      <article class="value-card">
+        <span class="value-symbol" aria-hidden="true">♡</span>
+        <h2>Teamwork</h2>
+        <p class="value-tagline">Stronger Together.</p>
+        <p>We share ideas, support one another and move forward as one team.</p>
+        <ul>
+          <li>Collaborated on our team name, logo and robot game plan.</li>
+          <li>Worked together on missions, attachments and our innovation solution.</li>
+          <li>Shared responsibilities and learned from expert meetings.</li>
+          <li>Mentored an FLL Explore team and shared what we learned.</li>
+        </ul>
+        <img class="drive-image" data-drive-id="19qpFh6fQzvKnxtojXohpuoU7QGQsC3IR"
+          data-alt="THE BIO BOTS collaborating on a robotics project"
+          alt="THE BIO BOTS collaborating on a robotics project" loading="lazy">
+      </article>
+
+      <article class="value-card">
+        <span class="value-symbol" aria-hidden="true">☺</span>
+        <h2>Fun</h2>
+        <p class="value-tagline">Play. Laugh. Learn. Shine!</p>
+        <p>We enjoy the process, celebrate progress and make memories along the way.</p>
+        <ul>
+          <li>Brainstormed problems, ideas and possible solutions.</li>
+          <li>Enjoyed building and coding our robot and attachments.</li>
+          <li>Had fun testing ideas, practicing missions and creating our team logo.</li>
+          <li>Played team games and enjoyed meeting experts.</li>
+        </ul>
+        <img class="drive-image" data-drive-id="1MtxL0CuHcaH9255cjEkN9zjKifsfk01F"
+          data-alt="THE BIO BOTS enjoying a team activity" alt="THE BIO BOTS enjoying a team activity" loading="lazy">
+      </article>
+    </section>
+
+    <section class="values-impact" aria-labelledby="impact-title">
+      <div>
+        <p class="eyebrow">LEARN · SERVE · MAKE A DIFFERENCE</p>
+        <h2 id="impact-title">Our Values in Action</h2>
+        <p>Our work goes beyond the competition. We want to spread STEM awareness, encourage others to explore science
+          and technology, and help care for the places we share.</p>
+        <ul class="impact-list">
+          <li><strong>Community service</strong><br>Rouge River cleanup and Duck Drop collection.</li>
+          <li><strong>Mentoring</strong><br>Sharing our learning with an FLL Explore team.</li>
+          <li><strong>Outreach</strong><br>Connecting with local parks, schools and Scout groups.</li>
+          <li><strong>STEM sharing</strong><br>Demonstrating Bio Bot Alpha at the FLL Explore Festival.</li>
+        </ul>
+      </div>
+      <div class="impact-visual">
+        <img class="drive-image" data-drive-id="CORE_COMMUNITY_IMPACT_PHOTO_ID"
+          data-alt="BIOGLOW team taking part in community outreach" alt="BIOGLOW team taking part in community outreach"
+          loading="lazy">
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <p>One Team. Many Ideas. Shared Success.</p>
+      <span>WE IMAGINE. WE INNOVATE. WE GLOW. — THE BIO BOTS</span>
+    </section>
   </main>
+
   <footer class="site-footer">
     <a class="brand footer-brand" href="index.html">
       <span class="brand-leaf" aria-hidden="true">❧</span>
@@ -48,9 +401,12 @@
     <p>FIRST LEGO LEAGUE <b>•</b> STEM <b>•</b> TEAMWORK <b>•</b> INNOVATION</p>
     <div class="footer-links"><a href="gallery.html">Gallery</a><a href="team.html">Meet the team</a></div>
   </footer>
+
   <dialog class="lightbox" id="lightbox" aria-label="Media preview">
     <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
-    <div id="lightbox-content"></div><p id="lightbox-caption"></p>
+    <div id="lightbox-content"></div>
+    <p id="lightbox-caption"></p>
   </dialog>
 </body>
+
 </html>
