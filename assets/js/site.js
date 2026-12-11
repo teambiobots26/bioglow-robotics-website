@@ -1,140 +1,196 @@
-/* BIOGLOW site interactions + Google Drive media.
-   Replace the sample IDs in this file with your real Google Drive file IDs.
-   Public website media must be shared as "Anyone with the link — Viewer".
+/* BIOGLOW — website interactions and Google Drive media.
+   Google Drive files must be shared as: Anyone with the link — Viewer.
 */
 "use strict";
 
-const DRIVE = {
-  // Example ID placeholders are intentionally fake. Replace with actual IDs.
-  TEAM_GROUP_PHOTO: "TEAM_GROUP_PHOTO_ID",
-  ROBOT_HERO_PHOTO: "ROBOT_HERO_PHOTO_ID",
-};
-
 const TEAM_MEMBERS = [
-  { name: "Naresh", role: "Team Captain", award: "BIOGLOW Award Winner", photo: "https://drive.google.com/uc?export=view&id=1A1_eu3qyazmnv6bBAQh_wMlkFZM_Xg2z" },
-  { name: "Member Name 2", role: "Lead Programmer", award: "Programming & Testing", photo: "MEMBER_2_PHOTO_ID" },
-  { name: "Member Name 3", role: "Robot Designer", award: "Robot Design", photo: "MEMBER_3_PHOTO_ID" },
-  { name: "Member Name 4", role: "Innovation Researcher", award: "Innovation Project", photo: "MEMBER_4_PHOTO_ID" },
+  { name: "Naresh Ramesh", role: "Lead Programmer", photo: "1A1_eu3qyazmnv6bBAQh_wMlkFZM_Xg2z" },
+  { name: "Giselle D'Souza", role: "Mechanical Lead", photo: "1IGY88vaVD2qQrLEfo3aaQVWjKIITsnQ8" },
+  { name: "Bhagat Samidala", role: "Innovation Lead", photo: "1IWQY3U0wqiFnRF_dv1fTz3CQcOcU8JpI" },
+  { name: "Maverick Hightower", role: "Strategy", photo: "1WKccFqSWl3on_4e42M_-4h6U7Ay-h7d8" },
+  { name: "Geet Jakhalekar", role: "Attachment Engineer", photo: "1BnRBlw-GXhUMNEDw2WmArD2AhBgGVVeY" },
+  { name: "Reeshav Shah", role: "Sensor & Calibration", photo: "1tAoNk5XoLOXSCVAZt0TZiddcXBD5sZLp" },
+  { name: "Akshaya Nandigam", role: "Prototype Builder", photo: "1AE5FN-aH939I3GftT54Ei3MMrJZc99Kw" },
+  { name: "Sadhika Shrivastava", role: "Core Values Captain", photo: "1A01TUVFJEU6s20vyi8kHiKbZIWIZNw-6" },
+  { name: "Tejdeep Reddy Chimalamarri", role: "Core Values Captain", photo: "19CR6o3Ssq8XP6zlJ91jU_76r3oynsZc6" },
+  { name: "Rudransh Shirke", role: "Core Values Captain", photo: "1DcWRh_bUM40ZjLcRiFGKqIBODE2Wd0oo" }
 ];
 
+const TEAM_GROUP_PHOTO = "1xiOiEJJilub3qIBuM4y9v836YiQBdFTF";
 const GALLERY_PHOTOS = [
-  { id: "TEAM_GROUP_PHOTO_ID", title: "BIOGLOW Team", category: "team", note: "Our team" },
-  { id: "COMPETITION_PHOTO_1_ID", title: "Competition Day", category: "competition", note: "Competition memories" },
-  { id: "PRACTICE_PHOTO_1_ID", title: "Practice Session", category: "practice", note: "Learning together" },
-  { id: "ROBOT_MAIN_PHOTO_ID", title: "Our Robot", category: "robot", note: "Robot design" },
-  { id: "INNOVATION_HERO_PHOTO_ID", title: "Innovation Project", category: "innovation", note: "Research and discovery" },
-  { id: "COMPETITION_PHOTO_2_ID", title: "Team Celebration", category: "competition", note: "Season highlights" },
-];
-
-const GALLERY_VIDEOS = [
-  { id: "ROBOT_RUN_VIDEO_ID", title: "Robot Run", note: "Our robot in action" },
-  { id: "INNOVATION_PRESENTATION_VIDEO_ID", title: "Innovation Presentation", note: "Sharing our solution" },
+  { id: TEAM_GROUP_PHOTO, title: "BIO BOTS Team", category: "team", note: "The team behind BIOGLOW" },
+  ...TEAM_MEMBERS.map(member => ({ id: member.photo, title: member.name, category: "team", note: member.role }))
 ];
 
 function validDriveId(id) {
-  return Boolean(id && !id.endsWith("_ID") && /^[a-zA-Z0-9_-]{10,}$/.test(id));
+  return typeof id === "string" && /^[A-Za-z0-9_-]{10,}$/.test(id) && !id.endsWith("_ID");
 }
+
 function driveThumb(id, width = 1200) {
   return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${width}`;
 }
+
 function driveView(id) {
   return `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
 }
-function drivePreview(id) {
-  return `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
-}
-function placeholder(label) {
+
+function makePlaceholder(label) {
   const box = document.createElement("div");
   box.className = "drive-placeholder";
   const inner = document.createElement("div");
-  const strong = document.createElement("strong");
-  strong.textContent = label || "Google Drive photo";
-  const small = document.createElement("small");
-  small.textContent = "Replace the sample file ID in assets/js/site.js";
-  inner.append(strong, small);
+  const title = document.createElement("strong");
+  const note = document.createElement("small");
+  title.textContent = label || "Photo unavailable";
+  note.textContent = "Check that the Google Drive file is shared with link access.";
+  inner.append(title, note);
   box.append(inner);
   return box;
 }
 
-// Convert every image with data-drive-id to a Drive thumbnail or a clear placeholder.
+// Load Drive images used directly in page markup.
 document.querySelectorAll("img.drive-image").forEach(img => {
+  if (img.closest("#member-carousel")) return;
   const id = img.dataset.driveId;
-  if (validDriveId(id)) {
-    img.src = driveThumb(id);
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.referrerPolicy = "no-referrer";
-    img.addEventListener("error", () => {
-      const box = placeholder(img.dataset.alt || "Google Drive photo");
-      img.replaceWith(box);
-    }, { once: true });
-  } else {
-    const box = placeholder(img.dataset.alt || "Google Drive photo");
-    img.replaceWith(box);
+  if (!validDriveId(id)) {
+    img.replaceWith(makePlaceholder(img.dataset.alt || "Google Drive photo"));
+    return;
   }
+  img.src = driveThumb(id);
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  img.addEventListener("error", () => img.replaceWith(makePlaceholder(img.dataset.alt || "Google Drive photo")), { once: true });
 });
 
-// Responsive mobile navigation.
+// Accessible responsive navigation.
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
 if (menuToggle && nav) {
   menuToggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    const isOpen = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  }));
+}
+
+// Team directory: restore the full member-card grid on team.html.
+const teamDirectory = document.querySelector("#team-directory-grid");
+if (teamDirectory) {
+  teamDirectory.replaceChildren();
+  TEAM_MEMBERS.forEach((member, index) => {
+    const card = document.createElement("article");
+    card.className = "team-directory-card";
+
+    const photoWrap = document.createElement("div");
+    photoWrap.className = "team-directory-photo-wrap";
+    const img = document.createElement("img");
+    img.className = "team-directory-photo";
+    img.src = driveThumb(member.photo, 700);
+    img.alt = `${member.name}, ${member.role}`;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", () => {
+      img.hidden = true;
+      const fallback = document.createElement("div");
+      fallback.className = "team-directory-fallback";
+      fallback.textContent = member.name.split(/\s+/).map(part => part[0]).slice(0, 2).join("").toUpperCase();
+      fallback.setAttribute("aria-label", `${member.name} photo unavailable`);
+      photoWrap.insertBefore(fallback, number);
+    }, { once: true });
+
+    const number = document.createElement("span");
+    number.className = "team-directory-number";
+    number.textContent = String(index + 1).padStart(2, "0");
+    photoWrap.append(img, number);
+
+    const info = document.createElement("div");
+    info.className = "team-directory-card-info";
+    const kicker = document.createElement("span");
+    kicker.className = "team-directory-kicker";
+    kicker.textContent = "THE BIO BOTS";
+    const name = document.createElement("h3");
+    name.textContent = member.name;
+    const role = document.createElement("p");
+    role.textContent = member.role;
+    info.append(kicker, name, role);
+    card.append(photoWrap, info);
+    teamDirectory.append(card);
   });
 }
 
-// Homepage team-member carousel.
+// Team member spotlight carousel.
 const carousel = document.querySelector("#member-carousel");
 if (carousel && TEAM_MEMBERS.length) {
   let current = 0;
   const dots = document.querySelector("#carousel-dots");
+  const count = document.querySelector("#member-count");
   const nameEl = document.querySelector("[data-member-name]");
   const roleEl = document.querySelector("[data-member-role]");
-  const awardEl = document.querySelector("[data-member-award]");
-  const imgEl = carousel.querySelector("img");
+  const imgEl = carousel.querySelector("img.drive-image");
 
   function showMember(index) {
     current = (index + TEAM_MEMBERS.length) % TEAM_MEMBERS.length;
     const member = TEAM_MEMBERS[current];
-    nameEl.textContent = member.name;
-    roleEl.textContent = member.role;
-    awardEl.textContent = member.award;
-    imgEl.alt = `${member.name}, ${member.role}`;
-    if (validDriveId(member.photo)) {
-      imgEl.src = driveThumb(member.photo, 600);
+    if (nameEl) nameEl.textContent = member.name;
+    if (roleEl) roleEl.textContent = member.role;
+    if (count) count.textContent = `${String(current + 1).padStart(2, "0")} / ${String(TEAM_MEMBERS.length).padStart(2, "0")}`;
+
+    if (imgEl) {
       imgEl.hidden = false;
-    } else {
-      imgEl.removeAttribute("src");
-      imgEl.hidden = true;
+      imgEl.alt = `${member.name}, ${member.role}`;
+      imgEl.onerror = () => {
+        if (imgEl.dataset.currentDriveId === member.photo) {
+          imgEl.hidden = true;
+          let fallback = carousel.querySelector(".drive-placeholder");
+          if (!fallback) {
+            fallback = makePlaceholder(`${member.name}'s photo is unavailable`);
+            carousel.insertBefore(fallback, carousel.querySelector(".spotlight-info"));
+          }
+        }
+      };
+      imgEl.dataset.currentDriveId = member.photo;
+      imgEl.src = driveThumb(member.photo, 700);
+      const fallback = carousel.querySelector(".drive-placeholder");
+      if (fallback) fallback.remove();
     }
-    [...dots.children].forEach((dot, i) => {
+    if (dots) [...dots.children].forEach((dot, i) => {
       dot.classList.toggle("active", i === current);
       dot.setAttribute("aria-pressed", String(i === current));
     });
   }
 
-  TEAM_MEMBERS.forEach((member, i) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "carousel-dot";
-    dot.setAttribute("aria-label", `Show ${member.name}`);
-    dot.addEventListener("click", () => showMember(i));
-    dots.append(dot);
-  });
+  if (dots) {
+    dots.replaceChildren();
+    TEAM_MEMBERS.forEach((member, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "carousel-dot";
+      dot.setAttribute("aria-label", `Show ${member.name}`);
+      dot.setAttribute("aria-pressed", String(i === 0));
+      dot.addEventListener("click", () => showMember(i));
+      dots.append(dot);
+    });
+  }
   document.querySelector("[data-carousel-prev]")?.addEventListener("click", () => showMember(current - 1));
   document.querySelector("[data-carousel-next]")?.addEventListener("click", () => showMember(current + 1));
   showMember(0);
-  let carouselTimer = window.setInterval(() => showMember(current + 1), 5000);
-  carousel.addEventListener("mouseenter", () => window.clearInterval(carouselTimer));
-  carousel.addEventListener("mouseleave", () => {
-    window.clearInterval(carouselTimer);
-    carouselTimer = window.setInterval(() => showMember(current + 1), 5000);
-  });
+
+  let timer = window.setInterval(() => showMember(current + 1), 6000);
+  const pause = () => window.clearInterval(timer);
+  const resume = () => { window.clearInterval(timer); timer = window.setInterval(() => showMember(current + 1), 6000); };
+  carousel.addEventListener("mouseenter", pause);
+  carousel.addEventListener("mouseleave", resume);
+  carousel.addEventListener("focusin", pause);
+  carousel.addEventListener("focusout", resume);
 }
 
-// Gallery cards, filters, and photo lightbox.
+// Gallery cards and photo lightbox (used by gallery.html when its grid is present).
 const galleryGrid = document.querySelector("#gallery-grid");
 const galleryFilters = document.querySelector("#gallery-filters");
 const lightbox = document.querySelector("#lightbox");
@@ -142,7 +198,7 @@ const lightboxContent = document.querySelector("#lightbox-content");
 const lightboxCaption = document.querySelector("#lightbox-caption");
 
 function openPhoto(photo) {
-  if (!lightbox || !validDriveId(photo.id)) return;
+  if (!lightbox || !lightboxContent || !validDriveId(photo.id)) return;
   lightboxContent.replaceChildren();
   const img = document.createElement("img");
   img.src = driveThumb(photo.id, 2000);
@@ -155,17 +211,14 @@ function openPhoto(photo) {
   link.rel = "noopener noreferrer";
   link.textContent = "Open original in Google Drive ↗";
   lightboxContent.append(img, link);
-  lightboxCaption.textContent = photo.title;
+  if (lightboxCaption) lightboxCaption.textContent = photo.title;
   lightbox.showModal();
 }
+
 function renderGallery(filter = "all") {
   if (!galleryGrid) return;
   galleryGrid.replaceChildren();
   const items = GALLERY_PHOTOS.filter(item => validDriveId(item.id) && (filter === "all" || item.category === filter));
-  if (!items.length) {
-    galleryGrid.append(placeholder("Add your Google Drive photo IDs in assets/js/site.js"));
-    return;
-  }
   items.forEach(item => {
     const card = document.createElement("article");
     card.className = "gallery-card";
@@ -177,7 +230,7 @@ function renderGallery(filter = "all") {
     img.alt = item.title;
     img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
-    img.addEventListener("error", () => img.replaceWith(placeholder(item.title)), { once: true });
+    img.addEventListener("error", () => img.replaceWith(makePlaceholder(item.title)), { once: true });
     button.append(img);
     button.addEventListener("click", () => openPhoto(item));
     const meta = document.createElement("div");
@@ -189,54 +242,16 @@ function renderGallery(filter = "all") {
     card.append(button, meta);
     galleryGrid.append(card);
   });
-}
-if (galleryGrid) renderGallery();
-if (galleryFilters) {
-  galleryFilters.addEventListener("click", event => {
-    const button = event.target.closest("[data-filter]");
-    if (!button) return;
-    galleryFilters.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === button));
-    renderGallery(button.dataset.filter);
-  });
+  if (!items.length) galleryGrid.append(makePlaceholder("No photos in this category yet"));
 }
 
-// Drive video embeds on Gallery page.
-const videoGrid = document.querySelector("#video-grid");
-if (videoGrid) {
-  const available = GALLERY_VIDEOS.filter(video => validDriveId(video.id));
-  if (!available.length) {
-    videoGrid.append(placeholder("Add Google Drive video IDs in assets/js/site.js"));
-  } else {
-    available.forEach(video => {
-      const card = document.createElement("article");
-      card.className = "video-card";
-      const frame = document.createElement("div");
-      frame.className = "video-frame";
-      const iframe = document.createElement("iframe");
-      iframe.src = drivePreview(video.id);
-      iframe.title = video.title;
-      iframe.loading = "lazy";
-      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.append(iframe);
-      const info = document.createElement("div");
-      info.className = "video-info";
-      const title = document.createElement("h3");
-      title.textContent = video.title;
-      const note = document.createElement("p");
-      note.textContent = video.note;
-      const link = document.createElement("a");
-      link.className = "drive-link";
-      link.href = driveView(video.id);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Open video in Google Drive ↗";
-      info.append(title, note, link);
-      card.append(frame, info);
-      videoGrid.append(card);
-    });
-  }
-}
+if (galleryGrid) renderGallery();
+if (galleryFilters) galleryFilters.addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+  galleryFilters.querySelectorAll("[data-filter]").forEach(item => item.classList.toggle("active", item === button));
+  renderGallery(button.dataset.filter);
+});
+
 lightbox?.addEventListener("click", event => { if (event.target === lightbox) lightbox.close(); });
-lightbox?.addEventListener("close", () => lightboxContent.replaceChildren());
+lightbox?.addEventListener("close", () => lightboxContent?.replaceChildren());
