@@ -5,15 +5,15 @@
 
 const TEAM_MEMBERS = [
   { name: "Naresh Ramesh", role: "Lead Programmer", photo: "1A1_eu3qyazmnv6bBAQh_wMlkFZM_Xg2z" },
-  { name: "Giselle D'Souza", role: "Mechanical Lead", photo: "1IGY88vaVD2qQrLEfo3aaQVWjKIITsnQ8" },
+  { name: "Giselle D'Souza", role: "Mechanical Lead", photo: "1xoCIhdn4BapgBdBV8CdT94G9t4iCvf8a" },
   { name: "Bhagat Samidala", role: "Innovation Lead", photo: "1IWQY3U0wqiFnRF_dv1fTz3CQcOcU8JpI" },
-  { name: "Maverick Hightower", role: "Strategy", photo: "1WKccFqSWl3on_4e42M_-4h6U7Ay-h7d8" },
-  { name: "Geet Jakhalekar", role: "Attachment Engineer", photo: "1BnRBlw-GXhUMNEDw2WmArD2AhBgGVVeY" },
-  { name: "Reeshav Shah", role: "Sensor & Calibration", photo: "1tAoNk5XoLOXSCVAZt0TZiddcXBD5sZLp" },
-  { name: "Akshaya Nandigam", role: "Prototype Builder", photo: "1AE5FN-aH939I3GftT54Ei3MMrJZc99Kw" },
-  { name: "Sadhika Shrivastava", role: "Core Values Captain", photo: "1A01TUVFJEU6s20vyi8kHiKbZIWIZNw-6" },
-  { name: "Tejdeep Reddy Chimalamarri", role: "Core Values Captain", photo: "19CR6o3Ssq8XP6zlJ91jU_76r3oynsZc6" },
-  { name: "Rudransh Shirke", role: "Core Values Captain", photo: "1DcWRh_bUM40ZjLcRiFGKqIBODE2Wd0oo" }
+  { name: "Maverick Hightower", role: "Strategist Lead", photo: "1WKccFqSWl3on_4e42M_-4h6U7Ay-h7d8" },
+  { name: "Geet Jakhalekar", role: "Attachment Engineer Lead", photo: "1BnRBlw-GXhUMNEDw2WmArD2AhBgGVVeY" },
+  { name: "Reeshav Shah", role: "Sensor & Calibration Lead", photo: "1tAoNk5XoLOXSCVAZt0TZiddcXBD5sZLp" },
+  { name: "Akshaya Nandigam", role: "Captain", photo: "1AE5FN-aH939I3GftT54Ei3MMrJZc99Kw" },
+  { name: "Sadhika Shrivastava", role: "Prototype Builder", photo: "1A01TUVFJEU6s20vyi8kHiKbZIWIZNw-6" },
+  { name: "Tejdeep Reddy Chimalamarri", role: "Core Values Lead", photo: "19CR6o3Ssq8XP6zlJ91jU_76r3oynsZc6" },
+  { name: "Rudransh Shirke", role: "Lead Designer", photo: "1DcWRh_bUM40ZjLcRiFGKqIBODE2Wd0oo" }
 ];
 
 const TEAM_GROUP_PHOTO = "1xiOiEJJilub3qIBuM4y9v836YiQBdFTF";
