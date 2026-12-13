@@ -10,6 +10,90 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+    /* Robot attachment showcase */
+    .attachment-section { position: relative; overflow: hidden; }
+    .attachment-intro { display:flex; align-items:center; justify-content:space-between; gap:2rem; margin-bottom:2rem; }
+    .attachment-intro > div:first-child { max-width:720px; }
+    .attachment-intro h2 { margin:.2rem 0 .65rem; }
+    .attachment-intro h2 em { color:#1675d1; font-style:normal; }
+    .attachment-intro p:last-child { max-width:650px; margin:0; color:#526783; }
+    .attachment-intro-mark { flex:0 0 116px; width:116px; height:116px; display:flex; flex-direction:column; justify-content:center; align-items:center; border-radius:28px; color:#fff; background:linear-gradient(145deg,#0878dc,#052c67); box-shadow:0 14px 30px rgba(5,44,103,.18); transform:rotate(3deg); }
+    .attachment-intro-mark span { font:700 2.8rem/1 'Space Grotesk',sans-serif; }
+    .attachment-intro-mark small { margin-top:.35rem; font-size:.62rem; font-weight:800; letter-spacing:.13em; }
+    .attachment-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.35rem; }
+    .attachment-card { min-width:0; overflow:hidden; border:1px solid #dce7f3; border-radius:22px; background:#fff; box-shadow:0 12px 34px rgba(7,35,75,.08); }
+    .attachment-card-heading { display:flex; align-items:center; gap:1rem; padding:1.25rem 1.4rem; color:#fff; background:linear-gradient(110deg,#061f4b,#0a4f9d); }
+    .attachment-number { display:grid; place-items:center; width:48px; height:48px; flex:0 0 48px; border:1px solid rgba(255,255,255,.38); border-radius:15px; background:rgba(255,255,255,.12); font:700 1.15rem 'Space Grotesk',sans-serif; }
+    .attachment-kicker { margin:0 0 .15rem; color:#a9d5ff; font-size:.65rem; font-weight:800; letter-spacing:.16em; }
+    .attachment-card-heading h3 { margin:0; color:#fff; font:700 1.25rem 'Space Grotesk',sans-serif; }
+    .attachment-comparison { display:grid; grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr); align-items:center; gap:.55rem; padding:1.25rem; }
+    .attachment-version { min-width:0; margin:0; }
+    .attachment-version figcaption { display:flex; align-items:center; gap:.45rem; margin:0 0 .65rem; color:#17375f; font-size:.82rem; font-weight:800; text-transform:capitalize; }
+    .version-dot { width:9px; height:9px; border-radius:50%; }
+    .initial-dot { background:#8b9bb0; }
+    .final-dot { background:#12a66a; box-shadow:0 0 0 4px #e0f6ec; }
+    .attachment-photo-placeholder { aspect-ratio:4/3; min-height:145px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; padding:.75rem; border:1.5px dashed #a9bfd9; border-radius:15px; color:#426184; text-align:center; background:linear-gradient(145deg,#f5f9ff,#eaf2fb); }
+    .final-version .attachment-photo-placeholder { border-color:#78c9a4; background:linear-gradient(145deg,#f2fcf7,#e5f7ee); }
+    .placeholder-icon { display:grid; place-items:center; width:35px; height:35px; border-radius:11px; color:#fff; background:#4778ad; font-size:1.35rem; line-height:1; }
+    .final-version .placeholder-icon { background:#159765; }
+    .attachment-photo-placeholder strong { color:#17375f; font-size:.85rem; }
+    .attachment-photo-placeholder small { color:#71849c; font-size:.7rem; line-height:1.35; }
+    .attachment-transition { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; color:#1680d9; }
+    .attachment-transition span { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#e7f2ff; font-size:1.35rem; font-weight:700; }
+    .attachment-transition small { color:#67809e; font-size:.48rem; font-weight:800; letter-spacing:.08em; writing-mode:vertical-rl; }
+    .attachment-card-footer { display:flex; justify-content:space-between; gap:1rem; padding:.85rem 1.3rem; border-top:1px solid #edf2f7; color:#71849c; font-size:.7rem; font-weight:700; }
+    .attachment-card-footer span:first-child { color:#1769b5; letter-spacing:.1em; }
+    .attachment-note { display:flex; align-items:center; justify-content:center; gap:.6rem; margin:1.5rem 0 0; padding:1rem 1.2rem; border-radius:14px; color:#244c78; background:#eaf3fc; text-align:center; font-size:.9rem; font-weight:600; }
+    .attachment-note span { color:#1680d9; font-size:1.1rem; }
+    @media(max-width:900px) { .attachment-grid { grid-template-columns:1fr; } }
+    @media(max-width:560px) { .attachment-intro { align-items:flex-start; } .attachment-intro-mark { flex-basis:78px; width:78px; height:78px; border-radius:20px; } .attachment-intro-mark span { font-size:2rem; } .attachment-intro-mark small { font-size:.48rem; } .attachment-comparison { grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr); gap:.35rem; padding:.85rem; } .attachment-card-heading { padding:1rem; } .attachment-photo-placeholder { min-height:115px; } .attachment-version figcaption { font-size:.7rem; } .attachment-transition span { width:27px; height:27px; } .attachment-card-footer { padding:.75rem .9rem; font-size:.62rem; } }
+    .attachment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .attachment-card h3 { margin-top: 0; }
+    .attachment-versions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .attachment-version { min-width: 0; }
+    .attachment-version-label {
+      display: inline-block;
+      margin-bottom: .55rem;
+      font-weight: 700;
+      color: #0b3976;
+    }
+    .attachment-image-placeholder {
+      min-height: 190px;
+      aspect-ratio: 4 / 3;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      text-align: center;
+      color: #315078;
+      background: #eaf2fb;
+      border: 2px dashed #9ab5d6;
+      border-radius: 14px;
+    }
+    .attachment-image-placeholder span { font-weight: 700; }
+    .attachment-image-placeholder small { font-size: .82rem; }
+    @media (max-width: 760px) {
+      .attachment-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .attachment-versions { grid-template-columns: 1fr; }
+      .attachment-image-placeholder { min-height: 170px; }
+    }
+  </style>
+
   <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -135,6 +219,78 @@
   <article><img class="drive-image" data-drive-id="1xiyT_8qcPMSovYvAxVNSnQMYI5qAIh9m" data-alt="Improved robot design" alt="Improved robot design"><b>02 · Improvements</b><p>Changes based on testing.</p></article>
   <article><img class="drive-image" data-drive-id="1EUd_ddFAEHKPLsCyc3326n3DGdqF-8vl" data-alt="Final robot design" alt="Final robot design"><b>03 · Final design</b><p>Refined for consistency.</p></article>
 </div></section>
+
+<section class="section attachment-section" id="attachments">
+  <div class="attachment-intro">
+    <div>
+      <p class="eyebrow">DESIGNED · TESTED · IMPROVED</p>
+      <h2>Robot <em>Attachments</em></h2>
+      <p>Every attachment started with an idea. Compare our first builds with the final versions to see how testing shaped our designs.</p>
+    </div>
+    <div class="attachment-intro-mark" aria-hidden="true"><span>2</span><small>ATTACHMENTS</small></div>
+  </div>
+
+  <div class="attachment-grid">
+    <article class="attachment-card">
+      <div class="attachment-card-heading">
+        <span class="attachment-number">01</span>
+        <div><p class="attachment-kicker">DESIGN EVOLUTION</p><h3>Forklift</h3></div>
+      </div>
+      <div class="attachment-comparison">
+        <figure class="attachment-version">
+          <figcaption><span class="version-dot initial-dot"></span>Initial version</figcaption>
+          <img
+              class="drive-image"
+              data-drive-id="11Me2tCFIsPMNwLqSkME9AtRidTFl7DI2"
+              data-alt="Final robot attachment build"
+              alt="Draft robot attachment build"
+              loading="lazy">
+        </figure>
+        <div class="attachment-transition" aria-hidden="true"><span>→</span><small>IMPROVED</small></div>
+        <figure class="attachment-version final-version">
+          <figcaption><span class="version-dot final-dot"></span>Final version</figcaption>
+          <img
+              class="drive-image"
+              data-drive-id="137XvS_cykao63vtP5rRowKbmpmyiCUx3"
+              data-alt="Final robot attachment build"
+              alt="Final robot attachment build"
+              loading="lazy">
+        </figure>
+      </div>
+      <div class="attachment-card-footer"><span>01 / 02</span><span>From first idea to final design</span></div>
+    </article>
+
+    <article class="attachment-card">
+      <div class="attachment-card-heading">
+        <span class="attachment-number">02</span>
+        <div><p class="attachment-kicker">DESIGN EVOLUTION</p><h3>Attachment 2</h3></div>
+      </div>
+      <div class="attachment-comparison">
+        <figure class="attachment-version">
+          <figcaption><span class="version-dot initial-dot"></span>Initial version</figcaption>
+          <img
+              class="drive-image"
+              data-drive-id="1gJKC3nvQLdGePN568pYeBde1FCtbzUyT"
+              data-alt="Final robot attachment build"
+              alt="Final robot attachment build"
+              loading="lazy">
+        </figure>
+        <div class="attachment-transition" aria-hidden="true"><span>→</span><small>IMPROVED</small></div>
+        <figure class="attachment-version final-version">
+          <figcaption><span class="version-dot final-dot"></span>Final version</figcaption>
+          <img
+              class="drive-image"
+              data-drive-id="1dZnLvpy4T7fU5fF3hFer3A1QHKWDsC6Q"
+              data-alt="Final robot attachment build"
+              alt="Final robot attachment build"
+              loading="lazy">
+        </figure>
+      </div>
+      <div class="attachment-card-footer"><span>02 / 02</span><span>From first idea to final design</span></div>
+    </article>
+  </div>
+  <p class="attachment-note"><span aria-hidden="true">✦</span> Small changes, repeated testing, and teamwork helped us make each design better.</p>
+</section>
 <section class="section code-section">
   <div class="code-section-content">
     <p class="eyebrow">PROGRAMMING APPROACH</p>
