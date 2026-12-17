@@ -22,6 +22,10 @@ const GALLERY_PHOTOS = [
   ...TEAM_MEMBERS.map(member => ({ id: member.photo, title: member.name, category: "team", note: member.role }))
 ];
 
+// Optional: paste your deployed Google Apps Script Web App URL here.
+// The script should return JSONP using the callback parameter.
+const COMPETITION_GALLERY_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyet1lKEEIzMfwARtSFuSRzh03AZkHpogvRAZujWe9M0R4tpU2FOhtOkej6-UmW2XgQMQ/exec";
+
 function validDriveId(id) {
   return typeof id === "string" && /^[A-Za-z0-9_-]{10,}$/.test(id) && !id.endsWith("_ID");
 }
@@ -215,8 +219,11 @@ function openPhoto(photo) {
   lightbox.showModal();
 }
 
+let activeGalleryFilter = "all";
+
 function renderGallery(filter = "all") {
   if (!galleryGrid) return;
+  activeGalleryFilter = filter;
   galleryGrid.replaceChildren();
   const items = GALLERY_PHOTOS.filter(item => validDriveId(item.id) && (filter === "all" || item.category === filter));
   items.forEach(item => {
@@ -246,6 +253,47 @@ function renderGallery(filter = "all") {
 }
 
 if (galleryGrid) renderGallery();
+
+// Automatically add every image from the configured Google Drive folder.
+// Existing team/practice/robot/innovation gallery items remain unchanged.
+if (
+  galleryGrid &&
+  COMPETITION_GALLERY_SCRIPT_URL &&
+  !COMPETITION_GALLERY_SCRIPT_URL.includes("PASTE_YOUR_")
+) {
+  window.loadCompetitionPhotos = photos => {
+    if (!Array.isArray(photos)) return;
+
+    const existingIds = new Set(GALLERY_PHOTOS.map(photo => photo.id));
+
+    photos.forEach(photo => {
+      if (!photo || !validDriveId(photo.id) || existingIds.has(photo.id)) return;
+
+      GALLERY_PHOTOS.push({
+        id: photo.id,
+        title: photo.title || "Competition photo",
+        category: "competition",
+        note: "BIOGLOW competition"
+      });
+
+      existingIds.add(photo.id);
+    });
+
+    renderGallery(activeGalleryFilter);
+  };
+
+  const driveGalleryScript = document.createElement("script");
+  driveGalleryScript.src =
+    COMPETITION_GALLERY_SCRIPT_URL +
+    (COMPETITION_GALLERY_SCRIPT_URL.includes("?") ? "&" : "?") +
+    "callback=loadCompetitionPhotos";
+  driveGalleryScript.async = true;
+  driveGalleryScript.onerror = () => {
+    console.error("Could not load Competition photos from Google Drive.");
+  };
+  document.head.append(driveGalleryScript);
+}
+
 if (galleryFilters) galleryFilters.addEventListener("click", event => {
   const button = event.target.closest("[data-filter]");
   if (!button) return;
