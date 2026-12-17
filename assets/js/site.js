@@ -213,7 +213,6 @@ function openPhoto(photo) {
   link.href = driveView(photo.id);
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = "Open original in Google Drive ↗";
   lightboxContent.append(img, link);
   if (lightboxCaption) lightboxCaption.textContent = photo.title;
   lightbox.showModal();
