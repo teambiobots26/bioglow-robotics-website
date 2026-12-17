@@ -1616,6 +1616,38 @@ html{scroll-behavior:smooth}body{color:var(--ink);background-color:#f7f9fc;backg
         object-position: center;
         background: #ffffff;
     }
+
+    .season-strip-art {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.season-strip-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .season-strip-art {
+        display: block;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .season-strip-art img {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
 }
 
 
