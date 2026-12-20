@@ -256,9 +256,12 @@ h1 em,
 .team-photo-frame img {
     display: block;
     width: 100%;
-    height: 100%;
-    min-height: 300px;
-    object-fit: cover
+    max-width: 1060px;
+    height: auto;
+    max-height: 620px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
 }
 
 .team-photo-frame figcaption {
@@ -1678,3 +1681,147 @@ html{scroll-behavior:smooth}body{color:var(--ink);background-color:#f7f9fc;backg
 .programming-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #8ee35a; box-shadow: 0 0 0 4px rgba(142,227,90,.15); }
 @media (max-width: 820px) { .programming-panel { grid-template-columns: 1fr; } .programming-intro { max-width: none; } }
 @media (max-width: 600px) { .programming-panel { gap: 24px; padding: 19px; border-radius: 19px; } .programming-copy h2 { font-size: clamp(34px, 10vw, 46px); } .programming-intro { font-size: 14px; } .programming-practices { padding: 17px; } }
+
+/* =========================================================
+   BIOGLOW TEAM PHOTO FEATURE
+   Separate from the season banner so older banner/mobile
+   rules cannot hide or shrink the group photograph.
+   ========================================================= */
+.team-photo-feature {
+    width: min(100% - 32px, 1120px);
+}
+
+.team-photo-heading {
+    max-width: 850px;
+    margin: 0 auto 22px;
+    text-align: center;
+}
+
+.team-photo-heading .eyebrow {
+    margin: 0 0 8px;
+    color: #087cf0;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .18em;
+}
+
+.team-photo-heading h2 {
+    margin: 0;
+    color: #09234b;
+    font: 700 clamp(25px, 3.4vw, 42px)/1.12 "Space Grotesk", Arial, sans-serif;
+    letter-spacing: -.04em;
+}
+
+.team-photo-heading p:last-child {
+    margin: 10px 0 0;
+    color: #5e6f89;
+    font-size: clamp(13px, 1.4vw, 16px);
+}
+
+.team-photo-frame {
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    overflow: hidden;
+    border: 1px solid #dce7f3;
+    border-radius: 20px;
+    background: #ffffff;
+}
+
+.team-photo-frame img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: 760px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    .team-photo-feature {
+        width: calc(100% - 24px);
+        margin: 22px auto;
+        padding: 16px 12px;
+        border-radius: 18px;
+    }
+
+    .team-photo-heading {
+        margin-bottom: 15px;
+    }
+
+    .team-photo-frame {
+        padding: 5px;
+        border-radius: 13px;
+    }
+
+    .team-photo-frame img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        border-radius: 9px;
+    }
+}
+}
+
+/* =========================================================
+   HOMEPAGE GROUP PHOTO — COMPACT SIZE OVERRIDE
+   These unique selectors override all earlier team-photo rules.
+   ========================================================= */
+.homepage-team-photo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 32px auto !important;
+    padding: 0 16px !important;
+}
+
+.homepage-team-photo .team-photo-heading,
+.homepage-team-photo .team-photo-heading h2,
+.homepage-team-photo .team-photo-heading p {
+    text-align: center !important;
+}
+
+.homepage-team-photo-frame {
+    display: block !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 18px auto 0 !important;
+    padding: 5px !important;
+    overflow: hidden !important;
+    border: 1px solid #dce7f3 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 18px rgba(15, 42, 75, .09) !important;
+}
+
+.homepage-team-photo-image {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    border-radius: 8px !important;
+}
+
+@media (max-width: 600px) {
+    .homepage-team-photo {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 24px auto !important;
+        padding: 0 12px !important;
+    }
+
+    .homepage-team-photo-frame {
+        width: 100% !important;
+        max-width: 280px !important;
+        margin-top: 14px !important;
+    }
+}
